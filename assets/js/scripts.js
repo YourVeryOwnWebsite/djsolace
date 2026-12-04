@@ -33,7 +33,7 @@
   renderer.setClearColor(0x0f0a1e, 1);
 
   const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
   camera.position.z = 50;
 
   /* ── NEBULA PARTICLE SYSTEM ───────────────────────────────── */
@@ -145,11 +145,15 @@
   }, { passive: true });
 
   /* ── RESIZE HANDLER ───────────────────────────────────────── */
-  window.addEventListener('resize', function () {
-    camera.aspect = window.innerWidth / window.innerHeight;
+  function handleResize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  }, { passive: true });
+    renderer.setSize(w, h);
+  }
+
+  window.addEventListener('resize', handleResize, { passive: true });
 
   /* ── ANIMATION LOOP ───────────────────────────────────────── */
   let lastTime = 0;
